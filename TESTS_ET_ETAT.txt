@@ -1,0 +1,25 @@
+JULIO SOFTWARE — ÉTAT DES TESTS — 21/12/2026
+
+VÉRIFICATIONS EFFECTUÉES SUR CETTE ARCHIVE CORRIGÉE
+- Archive source ouverte et inventaire de ses 36 fichiers.
+- `python -m py_compile backend/main.py` : réussi.
+- `node --check` : auth.js, admin.js, client.js et script.js réussis.
+- `render.yaml` à la racine : parsing YAML réussi ; `rootDir` vérifié à `backend`.
+- Références locales `href`/`src` des pages HTML : aucune référence locale cassée détectée.
+- `SUPABASE_ANON_KEY` retirée des prérequis backend car le backend utilise exclusivement la clé service-role côté serveur ; la clé publishable reste dans `config.js` pour le navigateur.
+- Aucun secret service-role réel n’est inclus dans l’archive.
+
+TESTS SIMULÉS DÉJÀ EFFECTUÉS ET RAPPORTÉS AVANT CETTE CORRECTION
+- FastAPI smoke tests avec Supabase simulé : route racine, health, refus 401 admin/client, validation 422 contact.
+- Génération ReportLab et en-tête PDF `%PDF` vérifiés.
+- Vérification des IDs HTML utilisés par les scripts admin/client/auth.
+
+NON TESTÉS SUR LES VRAIS SERVICES
+- Exécution SQL PostgreSQL/Supabase, RLS et Storage réel.
+- Authentification e-mail et OAuth Google/Facebook/TikTok.
+- Déploiement Render et publication GitHub Pages.
+- SMTP, WhatsApp et upload/téléchargement dans le bucket Supabase réel.
+
+LIMITES DE CETTE VÉRIFICATION
+- Le SDK Python `supabase` n’est pas installé dans l’environnement local et aucun accès réseau n’était disponible pour l’installer. Les appels à Supabase n’ont donc pas été testés en direct.
+- Ces contrôles locaux ne constituent pas une validation de production.

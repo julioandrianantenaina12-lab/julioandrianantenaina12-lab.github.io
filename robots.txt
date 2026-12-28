@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /auth.html
+Disallow: /client.html
+Disallow: /admin.html
+Sitemap: https://julioandrianantenaina12-lab.github.io/sitemap.xml
